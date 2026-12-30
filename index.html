@@ -4,19 +4,35 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0d0618">
 <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa:wght@700&family=Tajawal&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0618;--card:#1b0d33;--a:#8d5bd6;--g:#d9bd7a;--t:#f1e9ff;--f:Tajawal}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:17px/1.8 var(--f),sans-serif;min-height:100vh}
-h1,h2{font-family:'Aref Ruqaa',serif;color:var(--g);text-align:center;margin:.3em}
+:root{--bg:#0d0618;--card:#1b0d33;--a:#8d5bd6;--g:#d9bd7a;--t:#f1e9ff;--f:"Tajawal";--h:"Aref Ruqaa";--fs:17px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(120% 50% at 50% 0,color-mix(in srgb,var(--a) 20%,transparent),transparent 70%) var(--bg) fixed;color:var(--t);font:var(--fs)/1.8 var(--f),sans-serif;min-height:100vh}
+h1,h2,h3{font-family:var(--h),serif;color:var(--g);text-align:center;margin:.4em 0}
+h3{font-size:1.15rem;margin-top:1.4em}
 #hero{position:relative;height:46vh;overflow:hidden;background:center/cover}
-canvas{width:100%;height:100%;display:block}#hero h1{position:absolute;bottom:0;width:100%;font-size:2.6rem;text-shadow:0 2px 12px #000}
-main{padding:16px 16px calc(40px + env(safe-area-inset-bottom));max-width:560px;margin:auto}
+#hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+canvas{width:100%;height:100%;display:block}
+#hero h1{position:absolute;bottom:0;width:100%;font-size:2.6rem;text-shadow:0 2px 14px #000;z-index:2;margin:0 0 .15em}
+main{padding:16px 16px calc(48px + env(safe-area-inset-bottom));max-width:560px;margin:auto}
+main>*{animation:up .35s both}@keyframes up{from{opacity:0;transform:translateY(10px)}}
 button,input,textarea,select{font:inherit;color:var(--t);background:var(--card);border:1px solid var(--g);border-radius:12px;padding:8px 14px}
-input,textarea{width:100%;margin:5px 0}button{cursor:pointer}
-.tile{display:block;width:100%;margin:12px 0;padding:18px;font:1.4rem 'Aref Ruqaa';border-radius:40px 8px}
-.item{border:3px double var(--g);border-radius:8px 28px;padding:12px;margin:14px 0;background:var(--card);white-space:pre-wrap;overflow-wrap:anywhere}
-.item img{max-width:100%;border-radius:12px}small{opacity:.7}.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+input,textarea{width:100%;margin:5px 0}select{width:100%}button{cursor:pointer}
+input[type=range]{padding:0;accent-color:var(--g)}
+input[type=color]{padding:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.tile{display:block;width:100%;margin:12px 0;padding:20px 18px;font:1.45rem/1.6 var(--h),serif;border:1px solid color-mix(in srgb,var(--g) 70%,transparent);border-radius:40px 10px;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 38%,var(--card)),var(--card));box-shadow:0 6px 20px #0006,inset 0 1px 0 #ffffff14;transition:transform .15s}
+.tile:active{transform:scale(.98)}
+.item{border:1px solid color-mix(in srgb,var(--g) 60%,transparent);outline:1px solid color-mix(in srgb,var(--g) 25%,transparent);outline-offset:3px;border-radius:10px 28px;padding:14px;margin:16px 0;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 20%,var(--card)),var(--card));white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 6px 18px #0005}
+.item img{max-width:100%;border-radius:12px;margin-top:8px}small{opacity:.7}
+.sortable{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.drag{position:relative;z-index:9;box-shadow:0 16px 36px #000c!important;opacity:.96;transition:none!important;animation:none!important}
+.hint{text-align:center;opacity:.55;font-size:.78rem;margin:2px 0 8px}
 .seal{width:110px;height:110px;border-radius:50%;font-size:14px;border:3px double var(--g)}
 .on{background:radial-gradient(circle,var(--a) 30%,var(--card) 70%);animation:s .8s}@keyframes s{from{transform:scale(1.5) rotate(-30deg);opacity:0}}
-@media(prefers-reduced-motion){.on{animation:none}}
+.chip{display:inline-flex;align-items:center;gap:8px}.chip i{width:20px;height:20px;border-radius:50%;border:2px solid #fff8;display:inline-block}
+.wheel{display:flex;flex-direction:column;align-items:center;gap:12px;margin:12px 0;padding:16px;border:1px solid var(--g);border-radius:22px;background:var(--card)}
+.wheel canvas{width:min(78vw,260px);height:auto;aspect-ratio:1;border-radius:50%;touch-action:none}
+.wheel input[type=range]{width:100%}.wheel .sw{height:34px;width:100%;border-radius:10px;border:1px solid #fff5}.wheel input[type=text]{text-align:center;direction:ltr}
+@media(prefers-reduced-motion){.on,main>*{animation:none}}
 </style></head><body><div id="hero"><canvas id="c" aria-hidden="true"></canvas><h1>عهد الصداقة</h1></div><main id="m"></main>
 <script src="app.js"></script></body></html>
