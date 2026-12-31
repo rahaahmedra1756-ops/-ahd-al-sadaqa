@@ -28,6 +28,8 @@ function look(){const l=D.look||(D.look={}),s=document.documentElement.style;
  for(const k in DEF){TH[k]=l[k]||DEF[k];s.setProperty('--'+k,TH[k])}
  const f=l.f||'Tajawal',h=l.h||'Aref Ruqaa';loadFont(f);loadFont(h);
  s.setProperty('--f',`"${f}"`);s.setProperty('--h',`"${h}"`);s.setProperty('--fs',(l.fs||17)+'px');
+ TH.bx=l.bx||TH.card;TH.bc=l.bc||TH.g;s.setProperty('--bx',TH.bx);s.setProperty('--bc',TH.bc);
+ s.setProperty('--tr',l.tr||'40px 10px');s.setProperty('--ir',l.ir||'10px 28px');s.setProperty('--bw',(l.bw??1)+'px');s.setProperty('--op',(l.op||100)+'%');s.setProperty('--ol',l.ol===0?'0px':'1px');
  document.querySelector('meta[name=theme-color]').content=TH.bg;
  const none=!l.img&&l.scene==='none';$('#hero').style.backgroundImage=l.img?`url("${l.img}")`:'';$('#c').style.display=(l.img||none)?'none':'';$('#hero').style.height=none?'24vh':'';
  tc();if(still)requestAnimationFrame(draw)}
@@ -77,11 +79,27 @@ function sortable(box,sel,done,LP=2000){
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)})}
 
 /* ---------- الشاشات ---------- */
-function gate(){m.innerHTML=`<h2>${D.pin?'متى بدأت صداقتنا؟':'اختاري تاريخ بداية صداقتكما'}</h2><input type="date" id="d"><div class="row"><button id="ok">ادخلي</button></div>`;
+function gate(){m.innerHTML=`<h2>${esc((D.look&&D.look.lock)||'نايس تو ميت يو')}</h2><p class="sub">${D.pin?'اكتبي تاريخ صداقتنا':'اختاري تاريخ بداية صداقتكما'}</p><input type="date" id="d"><div class="row"><button id="ok">ادخلي</button></div>`;
  $('#ok').onclick=()=>{const v=$('#d').value;if(!v)return;if(!D.pin){D.pin=v;save()}if(v!==D.pin)return alert('التاريخ غير صحيح');open=true;home()}}
+
+/* ---------- القلب الكبير ---------- */
+const HP=[[100,178],[22,124,0,74,30,38],[54,10,90,20,100,50],[110,20,146,10,170,38],[200,74,178,124,100,178]];
+const hpath=k=>{const f=(v,i)=>(i%2?105+(v-105)*k:100+(v-100)*k).toFixed(1);const p=a=>a.map((v,i)=>f(v,i)).join(' ');return`M${p(HP[0])}`+HP.slice(1).map(a=>`C${p(a)}`).join('')+'Z'};
+function heart(){const l=D.look||{},ring=(l.hr||'Love you')+' ♥ ',mid=l.hm||"Ti'amo",low=l.hl||'Tisor';
+ const d=document.createElement('div');d.className='heart';
+ d.innerHTML=`<svg viewBox="-12 -6 224 204" dir="ltr" aria-label="${esc(mid)}"><defs><radialGradient id="hg" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="${TH.a}" stop-opacity=".5"/><stop offset="1" stop-color="${TH.a}" stop-opacity=".06"/></radialGradient><path id="hp1" d="${hpath(1)}"/><path id="hp2" d="${hpath(.8)}"/></defs><path d="${hpath(.97)}" fill="url(#hg)"/><text font-size="11.5" fill="${TH.g}" style="font-family:var(--h),serif"><textPath href="#hp1" id="t1"></textPath></text><text font-size="10" fill="${TH.t}" opacity=".85" style="font-family:var(--h),serif"><textPath href="#hp2" id="t2"></textPath></text><text x="100" y="96" text-anchor="middle" font-size="27" fill="${TH.g}" style="font-family:var(--h),serif">${esc(mid)}</text><text x="100" y="124" text-anchor="middle" font-size="21" fill="${TH.t}" style="font-family:var(--h),serif">${esc(low)}</text></svg>`;
+ requestAnimationFrame(()=>{[['hp1','t1'],['hp2','t2']].forEach(([p,t])=>{const P=d.querySelector('#'+p),T=d.querySelector('#'+t);if(!P||!T)return;const L=P.getTotalLength();T.textContent=ring;const w=T.getComputedTextLength()||60,k=Math.max(1,Math.round(L/w));T.textContent=ring.repeat(k);T.setAttribute('textLength',L);T.setAttribute('lengthAdjust','spacing')})});
+ return d}
+let rec=null;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function mic(ta,b){if(rec){rec.stop();return}
+ if(!SR)return alert('هذا المتصفح لا يدعم الإملاء الصوتي هنا، استخدمي ميكروفون لوحة المفاتيح');
+ rec=new SR();rec.lang='ar-SA';rec.continuous=true;rec.interimResults=false;
+ rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)ta.value+=(ta.value?' ':'')+e.results[i][0].transcript};
+ rec.onend=()=>{rec=null;b.textContent='🎤 إملاء صوتي'};rec.onerror=e=>{if(e.error!=='no-speech')alert('تعذر استخدام الميكروفون: '+e.error)};
+ b.textContent='⏹ إيقاف';rec.start()}
 const btn=(t,f,c='')=>{const b=document.createElement('button');b.textContent=t;b.className=c;b.onclick=f;return b};
 const hint=()=>{const p=document.createElement('p');p.className='hint';p.textContent='للترتيب: اضغطي مطولًا ثانيتين ثم اسحبي دون رفع إصبعك';return p};
-function home(){cur=null;m.innerHTML='';const list=document.createElement('div');
+function home(){cur=null;m.innerHTML='';m.append(heart());const list=document.createElement('div');
  D.secs.forEach(s=>{const b=btn(s.n,()=>section(s),'tile sortable');b._o=s;list.append(b)});m.append(list);
  if(D.secs.length>1)m.append(hint());
  sortable(list,'.tile',a=>{D.secs=a;save()});
@@ -103,7 +121,7 @@ function section(s){cur=s;m.innerHTML=`<h2>${esc(s.n)}</h2>`;
  sortable(list,'.item',a=>{s.items=a;s.manual=true;save();section(s)});
  if(s.id==='s0'){const r=document.createElement('div');r.className='row';['رحا','رناد'].forEach(n=>r.append(btn((D.seal[n]?'ختمت ':'ختم ')+n,()=>{D.seal[n]=!D.seal[n];save();section(s)},'seal'+(D.seal[n]?' on':''))));m.append(r)}}
 function form(s,it){m.innerHTML=`<h2>${it?'تعديل':'إضافة'}</h2><textarea id="x" rows="5">${esc(it?.text)}</textarea><input type="date" id="d" value="${esc(it?.date||new Date().toLocaleDateString('en-CA'))}"><input type="file" id="p" accept="image/*"><div class="row"></div>`;
- m.lastChild.append(btn('حفظ',async()=>{const f=$('#p').files[0],o=it||{};const text=$('#x').value,img=f?await pic(f):o.img;Object.assign(o,{text,date:$('#d').value,img});if(!it)s.items.push(o);save();section(s)}),btn('إلغاء',()=>section(s)))}
+ const mb=btn('🎤 إملاء صوتي',()=>mic($('#x'),mb));m.lastChild.append(mb,btn('حفظ',async()=>{const f=$('#p').files[0],o=it||{};const text=$('#x').value,img=f?await pic(f):o.img;Object.assign(o,{text,date:$('#d').value,img});if(!it)s.items.push(o);save();section(s)}),btn('إلغاء',()=>section(s)))}
 const pic=f=>new Promise(r=>{const i=new Image;i.onload=()=>{const k=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.8))};i.src=URL.createObjectURL(f)});
 function trash(){m.innerHTML='<h2>سلة المحذوفات</h2>';m.append(btn('رجوع',home));D.trash.forEach(t=>{const e=document.createElement('div');e.className='item';e.textContent=t.sec?t.sec.n:t.it.text;
  e.append(document.createElement('br'),btn('استرجاع',()=>{if(t.sec)D.secs.push(t.sec);else{const s=D.secs.find(x=>x.id===t.sid);if(!s)return alert('استرجعي القسم أولاً');s.items.push(t.it)}D.trash=D.trash.filter(x=>x!==t);save();trash()}));m.append(e)})}
@@ -113,11 +131,12 @@ const PRE=[['بنفسجي ليلي',{bg:'#0d0618',card:'#1b0d33',a:'#8d5bd6',g:'
  ['أزرق محيط',{bg:'#04101c',card:'#0a2236',a:'#2f8fd6',g:'#9fe0e8',t:'#e8f6ff'}],
  ['زمردي',{bg:'#04140f',card:'#0b2a20',a:'#2fb585',g:'#e2c98a',t:'#eafff5'}],
  ['غروب',{bg:'#1a0b08',card:'#331710',a:'#e0663a',g:'#f5c26b',t:'#fff1e6'}]];
-const COLS=[['bg','الخلفية'],['card','البطاقات'],['a','لون الشلال والتمييز'],['g','الذهبي (العناوين)'],['t','لون النص']];
+const SHP=[['الأصلي','40px 10px','10px 28px'],['كبسولة','999px','28px'],['حاد','0px','0px'],['مستدير','22px','22px'],['ورقة','40px 4px 40px 4px','4px 28px 4px 28px']];
+const COLS=[['bg','الخلفية'],['card','البطاقات'],['bx','لون الصناديق'],['bc','لون إطار الصناديق'],['a','لون الشلال والتمييز'],['g','الذهبي (العناوين)'],['t','لون النص']];
 function settings(){const l=D.look;m.innerHTML='<h2>المظهر والنسخ</h2>';
  m.insertAdjacentHTML('beforeend','<h3>ثيمات جاهزة</h3>');
  const pr=document.createElement('div');pr.className='row';
- PRE.forEach(([n,v])=>pr.append(btn(n,()=>{Object.assign(l,v);look();save();settings()})));m.append(pr);
+ PRE.forEach(([n,v])=>pr.append(btn(n,()=>{Object.assign(l,v);delete l.bx;delete l.bc;look();save();settings()})));m.append(pr);
  m.insertAdjacentHTML('beforeend','<h3>الألوان — اضغطي على اللون لفتح العجلة</h3>');
  const cr=document.createElement('div');cr.className='row';const wb=document.createElement('div');let openK=null;
  COLS.forEach(([k,n])=>{const b=btn('',()=>{wb.innerHTML='';if(openK===k){openK=null;return}openK=k;
@@ -126,6 +145,17 @@ function settings(){const l=D.look;m.innerHTML='<h2>المظهر والنسخ</h
  m.append(cr,wb);
  const fsel=(label,key,def)=>{m.insertAdjacentHTML('beforeend',`<h3>${label}</h3>`);const s=document.createElement('select');FONTS.forEach(x=>s.add(new Option(x,x)));s.value=l[key]||def;s.onchange=()=>{l[key]=s.value;look();save()};m.append(s)};
  fsel('خط النصوص','f','Tajawal');fsel('خط العناوين','h','Aref Ruqaa');
+ 
+ m.insertAdjacentHTML('beforeend','<h3>شكل الصناديق</h3>');
+ const sr=document.createElement('div');sr.className='row';
+ SHP.forEach(([n,a,b])=>sr.append(btn(n,()=>{l.tr=a;l.ir=b;look();save()})));m.append(sr);
+ const sl=(lab,min,max,val,fn)=>{m.insertAdjacentHTML('beforeend',`<p style="margin:6px 0 0">${lab}</p>`);const i=document.createElement('input');i.type='range';i.min=min;i.max=max;i.value=val;i.oninput=()=>{fn(+i.value);look();saveSoon()};m.append(i)};
+ sl('استدارة الزوايا',0,50,parseInt(l.tr)||0,v=>{l.tr=l.ir=v+'px'});
+ sl('سماكة الإطار',0,6,l.bw??1,v=>l.bw=v);
+ sl('شفافية الصندوق',15,100,l.op||100,v=>l.op=v);
+ m.append(btn('إطار خارجي: تشغيل / إيقاف',()=>{l.ol=l.ol===0?1:0;look();save()}));
+ m.insertAdjacentHTML('beforeend','<h3>العبارات</h3>');
+ [['lock','عبارة القفل','نايس تو ميت يو'],['hr','عبارة محيط القلب','Love you'],['hm','وسط القلب',"Ti'amo"],['hl','تحت وسط القلب','Tisor']].forEach(([k,n,d])=>{m.insertAdjacentHTML('beforeend',`<p style="margin:6px 0 0">${n}</p>`);const i=document.createElement('input');i.type='text';i.value=l[k]||d;i.oninput=()=>{l[k]=i.value.trim()||d;saveSoon()};m.append(i)});
  m.insertAdjacentHTML('beforeend',`<h3>حجم الخط</h3><input type="range" id="fs" min="14" max="26" value="${l.fs||17}">`);
  $('#fs').oninput=e=>{l.fs=+e.target.value;look();saveSoon()};
  m.insertAdjacentHTML('beforeend','<h3>الخلفية العلوية</h3><div id="sc"></div><p>أو صورة / GIF متحرك خاص بك</p><input type="file" id="h" accept="image/*"><h3>النسخ الاحتياطي</h3><p>استيراد نسخة (تستبدل الحالية)</p><input type="file" id="i" accept=".json">');

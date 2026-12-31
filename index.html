@@ -1,10 +1,10 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>عهد الصداقة</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<title>عهد الصداقة</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0d0618">
 <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa:wght@700&family=Tajawal&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0618;--card:#1b0d33;--a:#8d5bd6;--g:#d9bd7a;--t:#f1e9ff;--f:"Tajawal";--h:"Aref Ruqaa";--fs:17px}
+:root{--bg:#0d0618;--card:#1b0d33;--a:#8d5bd6;--g:#d9bd7a;--t:#f1e9ff;--f:"Tajawal";--h:"Aref Ruqaa";--fs:17px;--tr:40px 10px;--ir:10px 28px;--bw:1px;--op:100%;--ol:1px;--bx:#1b0d33;--bc:#d9bd7a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:radial-gradient(120% 50% at 50% 0,color-mix(in srgb,var(--a) 20%,transparent),transparent 70%) var(--bg) fixed;color:var(--t);font:var(--fs)/1.8 var(--f),sans-serif;min-height:100vh}
 h1,h2,h3{font-family:var(--h),serif;color:var(--g);text-align:center;margin:.4em 0}
@@ -20,9 +20,9 @@ input,textarea{width:100%;margin:5px 0}select{width:100%}button{cursor:pointer}
 input[type=range]{padding:0;accent-color:var(--g)}
 input[type=color]{padding:2px}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
-.tile{display:block;width:100%;margin:12px 0;padding:20px 18px;font:1.45rem/1.6 var(--h),serif;border:1px solid color-mix(in srgb,var(--g) 70%,transparent);border-radius:40px 10px;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 38%,var(--card)),var(--card));box-shadow:0 6px 20px #0006,inset 0 1px 0 #ffffff14;transition:transform .15s}
+.tile{display:block;width:100%;margin:12px 0;padding:20px 18px;font:1.45rem/1.6 var(--h),serif;border:var(--bw) solid color-mix(in srgb,var(--bc) 75%,transparent);border-radius:var(--tr);background:linear-gradient(135deg,color-mix(in srgb,color-mix(in srgb,var(--a) 38%,var(--bx)) var(--op),transparent),color-mix(in srgb,var(--bx) var(--op),transparent));box-shadow:0 6px 20px #0006,inset 0 1px 0 #ffffff14;transition:transform .15s}
 .tile:active{transform:scale(.98)}
-.item{border:1px solid color-mix(in srgb,var(--g) 60%,transparent);outline:1px solid color-mix(in srgb,var(--g) 25%,transparent);outline-offset:3px;border-radius:10px 28px;padding:14px;margin:16px 0;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 20%,var(--card)),var(--card));white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 6px 18px #0005}
+.item{border:var(--bw) solid color-mix(in srgb,var(--bc) 65%,transparent);outline:var(--ol) solid color-mix(in srgb,var(--bc) 25%,transparent);outline-offset:3px;border-radius:var(--ir);padding:14px;margin:16px 0;background:linear-gradient(160deg,color-mix(in srgb,color-mix(in srgb,var(--a) 20%,var(--bx)) var(--op),transparent),color-mix(in srgb,var(--bx) var(--op),transparent));white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 6px 18px #0005}
 .item img{max-width:100%;border-radius:12px;margin-top:8px}small{opacity:.7}
 .sortable{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .drag{position:relative;z-index:9;box-shadow:0 16px 36px #000c!important;opacity:.96;transition:none!important;animation:none!important}
@@ -33,6 +33,9 @@ input[type=color]{padding:2px}
 .wheel{display:flex;flex-direction:column;align-items:center;gap:12px;margin:12px 0;padding:16px;border:1px solid var(--g);border-radius:22px;background:var(--card)}
 .wheel canvas{width:min(78vw,260px);height:auto;aspect-ratio:1;border-radius:50%;touch-action:none}
 .wheel input[type=range]{width:100%}.wheel .sw{height:34px;width:100%;border-radius:10px;border:1px solid #fff5}.wheel input[type=text]{text-align:center;direction:ltr}
+.heart{width:min(92vw,440px);margin:6px auto 4px}.heart svg{width:100%;height:auto;display:block;overflow:visible;animation:beat 2.4s ease-in-out infinite;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--a) 70%,transparent))}@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.sub{text-align:center;opacity:.8;margin:-6px 0 8px}
+@media(prefers-reduced-motion){.heart svg{animation:none}}
 @media(prefers-reduced-motion){.on,main>*{animation:none}}
 </style></head><body><div id="hero"><canvas id="c" aria-hidden="true"></canvas><h1>عهد الصداقة</h1></div><main id="m"></main>
 <script src="app.js"></script></body></html>
