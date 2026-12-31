@@ -1,4 +1,11 @@
-(function(){
+try{[
+["عنابي",{bg:"#14040a",card:"#2e0c18",a:"#b3294e",g:"#f0a6b8",t:"#ffeef2"}],
+["ذهبي ملكي",{bg:"#0f0a02",card:"#2a1d08",a:"#c9962b",g:"#f0c75e",t:"#fff3d6"}],
+["فيروزي",{bg:"#02161a",card:"#07303a",a:"#1fb5c4",g:"#8ee6ee",t:"#e6fcff"}],
+["ليلكي",{bg:"#120a1f",card:"#2a1745",a:"#a67cf0",g:"#e0c8ff",t:"#f6eeff"}],
+["فضي",{bg:"#0c0d10",card:"#1d2027",a:"#8a93a6",g:"#d5dae6",t:"#f1f3f8"}],
+["أخضر زيتوني",{bg:"#0a0f05",card:"#1b2610",a:"#8aa63a",g:"#cfe08a",t:"#f4f8e3"}]
+].forEach(function(t){if(!PRE.some(function(p){return p[0]===t[0]}))PRE.push(t)})}catch(e){};(function(){
 var MSG="عزيزي المشترك تم توريطك معاي لسنة أخرى بنجاح";
 var css=".seal{width:104px;height:104px;border-radius:50%!important;padding:0!important;font-size:13px;transition:all .4s;background:radial-gradient(circle at 50% 40%,#1b1033,#0d0618)!important;border:2px double #d9bd7a99!important;color:#d9bd7aaa!important;box-shadow:inset 0 0 0 6px #0d0618,inset 0 0 0 7px #d9bd7a40}"+
 ".seal.on{background:radial-gradient(circle at 35% 30%,#fff1b8,#e6c35c 40%,#a67c1f 100%)!important;color:#3b2606!important;font-weight:700;border:2px solid #fff1b8!important;box-shadow:0 0 20px #e6c35cbb,inset 0 0 0 5px #a67c1f,inset 0 0 0 6px #fff1b8aa;text-shadow:0 1px 0 #fff7}"+
