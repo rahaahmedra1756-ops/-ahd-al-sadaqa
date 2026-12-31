@@ -1,0 +1,21 @@
+(function(){
+const st0=document.createElement('style');st0.textContent='.heart{width:min(100vw,560px);margin:0 auto}body.hp #hero{position:fixed;inset:0;height:100svh;z-index:0}body.hp #hero h1{display:none}body.hp main{position:relative;z-index:1;padding-top:0}.hpage{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 -16px}.hpage h1{font-size:2.4rem;margin:0 0 4px}.dn{font-size:2.2rem;opacity:.75;color:var(--g);animation:bn 1.6s ease-in-out infinite}@keyframes bn{50%{transform:translateY(8px)}}';document.head.append(st0);
+const setHP=on=>{document.body.classList.toggle('hp',on);dispatchEvent(new Event('resize'))};
+heart=function(){const l=D.look||{},ring=(l.hr||'Love you')+' ♥ ',mid=l.hm||"Ti'amo",low=l.hl||'Tisor';
+ const d=document.createElement('div');d.className='heart';
+ const r1=ring.repeat(16),r2=ring.repeat(14);
+ d.innerHTML=`<svg viewBox="-12 -6 224 204" dir="ltr" aria-label="${esc(mid)}"><defs><radialGradient id="hg" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="${TH.a}" stop-opacity=".55"/><stop offset="1" stop-color="${TH.a}" stop-opacity=".08"/></radialGradient><path id="hp1" d="${hpath(1)}"/><path id="hp2" d="${hpath(.8)}"/></defs><path d="${hpath(.97)}" fill="url(#hg)"/><text font-size="12" fill="${TH.g}" style="font-family:var(--h),serif"><textPath href="#hp1">${esc(r1)}</textPath></text><text font-size="10.5" fill="${TH.t}" opacity=".9" style="font-family:var(--h),serif"><textPath href="#hp2">${esc(r2)}</textPath></text><text x="100" y="95" text-anchor="middle" font-size="36" fill="${TH.g}" style="font-family:var(--h),serif">${esc(mid)}</text><text x="100" y="130" text-anchor="middle" font-size="27" fill="${TH.t}" style="font-family:var(--h),serif">${esc(low)}</text></svg>`;
+ return d};
+home=function(){setHP(true);cur=null;m.innerHTML='';
+ const pg=document.createElement('div');pg.className='hpage';
+ const t=document.createElement('h1');t.textContent='عهد الصداقة';
+ const dn=document.createElement('div');dn.className='dn';dn.textContent='⌄';
+ pg.append(t,heart(),dn);m.append(pg);
+ const list=document.createElement('div');
+ D.secs.forEach(s=>{const b=btn(s.n,()=>section(s),'tile sortable');b._o=s;list.append(b)});m.append(list);
+ if(D.secs.length>1)m.append(hint());
+ sortable(list,'.tile',a=>{D.secs=a;save()});
+ const r=document.createElement('div');r.className='row';
+ r.append(btn('قسم جديد',()=>{const n=prompt('اسم القسم');if(n){D.secs.push({id:'s'+Date.now(),n,items:[]});save();home()}}),btn('سلة المحذوفات',trash),btn('المظهر والنسخ',settings));m.append(r);scrollTo(0,0)};
+['section','form','trash','settings','gate'].forEach(n=>{const o=window[n];if(typeof o!=='function')return;window[n]=function(){setHP(false);return o.apply(this,arguments)}});
+})();
