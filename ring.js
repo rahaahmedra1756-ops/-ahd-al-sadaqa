@@ -41,7 +41,7 @@ function fix(){
     tp.textContent=ring.repeat(k);
     tp.setAttribute("textLength",L);
     tp.setAttribute("lengthAdjust","spacing");
-       alert("ok "+Math.round(L)+" "+Math.round(w)+" "+k);}catch(e){alert("err "+e)}
+     }catch(e){}
   busy=false;
 }
 function init(){
