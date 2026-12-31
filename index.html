@@ -43,3 +43,22 @@ input[type=color]{padding:2px}
 <script src="sync.js"></script>
 <script src="stamp.js" charset="utf-8"></script>
 <script src="ring.js" charset="utf-8"></script>
+<script>
+setInterval(function(){
+ var m=document.getElementById("m");
+ var s=m?m.querySelector(".heart svg"):null;
+ var info=[
+  "m:"+!!m,
+  "heart:"+!!(m&&m.querySelector(".heart")),
+  "svg:"+!!s,
+  "hp1:"+!!(s&&s.querySelector("#hp1")),
+  "ring:"+(s&&s.getAttribute("data-ring")),
+  "D:"+(typeof D),
+  "hr:"+(typeof D!=="undefined"&&D.look?D.look.hr:"-"),
+  "tp:"+(s?s.querySelectorAll("textPath").length:0)
+ ].join(" | ");
+ var b=document.getElementById("dbg");
+ if(!b){b=document.createElement("div");b.id="dbg";b.style.cssText="position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#000;color:#0f0;font:11px monospace;padding:4px;direction:ltr";document.body.appendChild(b)}
+ b.textContent=info;
+},1000);
+</script>
